@@ -26,4 +26,26 @@ int main(int argc, char* argv[]) {
     } else {
         out = &std::cout;
     }
+
+    String token;
+    while (infile >> token) {
+        String infix(token);
+        while (!(token == String(";"))) {
+            infile >> token;
+            infix += String(" ") + token;
+        }
+
+        String postfix = convertInfixToPostfix(infix);
+
+        *out << "Infix Expression: " << infix << '\n';
+        *out << '\n';
+        *out << "Postfix Expression: " << postfix << '\n';
+        *out << '\n';
+
+        generateAssembly(postfix, *out);
+
+        *out << '\n';
+    }
+
+    return 0;
 }

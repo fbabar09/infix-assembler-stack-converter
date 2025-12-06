@@ -20,7 +20,6 @@ class Node {
 };
 
 // CLASS INV:
-//
 template <typename T>
 class Stack {
 public:

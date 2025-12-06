@@ -5,7 +5,7 @@
 #include <vector>
 
 String::String() {          // default constructor
-    stringSize = 1;             // intialize with null
+    stringSize = 1;
     str = new char[stringSize];
     str[0] = '\0';
 }
@@ -26,7 +26,7 @@ String::String(char ch) {       // constructor
 String::String(const char input[]) {    // string constuctor
     int length = std::strlen(input);    
     stringSize = length + 1;             
-    str = new char[stringSize];       // exact mamory size
+    str = new char[stringSize];
     std::strcpy(str, input);
 }
 

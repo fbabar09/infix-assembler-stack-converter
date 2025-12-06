@@ -48,10 +48,39 @@ String evaluate(String left, String oper, String right, std::ostream& out, int& 
     else if (oper == String("*")) opCode = String("MU");
     else if (oper == String("/")) opCode = String("DV");
 
-    // Output assembly (column formatting)
     out << "   LD" << "    " << left  << '\n';
     out << "   " << opCode << "    " << right << '\n';
     out << "   ST" << "    " << tmp << '\n';
 
     return tmp;
+}
+
+String generateAssembly(const String& postfix, std::ostream& out) {
+    Stack<String> st;
+    std::vector<String> tokens = postfix.split(' ');
+    int tmpCounter = 0;
+
+    for (std::size_t i = 0; i < tokens.size(); ++i) {
+        String t = tokens[i];
+
+        if (t == String("") || t == String(";"))
+            continue;
+
+        // If operator: pop two, evaluate, push TMP
+        if (t == String("+") || t == String("-") ||
+            t == String("*") || t == String("/")) {
+
+            String right = st.pop();
+            String left  = st.pop();
+
+            String tmp = evaluate(left, t, right, out, tmpCounter);
+            st.push(tmp);
+        }
+        else {
+            // Operand: push directly
+            st.push(t);
+        }
+    }
+
+    return st.top();   // final TMPn
 }
